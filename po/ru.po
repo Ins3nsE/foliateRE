@@ -1267,3 +1267,7 @@ msgstr "Создать"
 #: src/library.js:995
 msgid "Folder removed"
 msgstr "Папка удалена"
+
+#: src/library.js:1032
+msgid "Search in %s…"
+msgstr "Поиск в %s…"

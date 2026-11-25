@@ -988,6 +988,11 @@ export const Library = GObject.registerClass({
             },
         }))
         this._sidebar_list_box.bind_model(sidebarListModel, item => {
+            if (item.type === 'folder') item.connect('notify::label', () => {
+                if (this._sidebar_list_box.get_selected_row()?.child?.item === item)
+                    this._search_entry.placeholder_text =
+                        _('Search in %s…').replace('%s', item.label)
+            })
             const child = utils.connect(new SidebarRow({ item }), {
                 'remove-catalog': (self, item) => {
                     removeCatalog(item.value)
@@ -1006,6 +1011,7 @@ export const Library = GObject.registerClass({
                         this._sidebar_list_box.select_row(
                             this._sidebar_list_box.get_row_at_index(0))
                         this._books_view.setFolder(null)
+                        this._search_entry.placeholder_text = _('Search library…')
                         this._main_stack.visible_child = this._library_toolbar_view
                     } else this._books_view.refreshFilter()
                     this.root.add_toast(new Adw.Toast({
@@ -1030,15 +1036,17 @@ export const Library = GObject.registerClass({
                 selectable: item.value !== 'add-catalog' && item.value !== 'add-folder' })
         })
         this._sidebar_list_box.connect('row-activated', (__, row) => {
-            const { type, value } = row.child.item
+            const { type, value, label } = row.child.item
             if (value === 'add-catalog') return this.addCatalog().catch(e => console.error(e))
             if (value === 'add-folder') return this.addFolder()
             if (value === 'library') {
                 this._books_view.setFolder(null)
+                this._search_entry.placeholder_text = _('Search library…')
                 return this._main_stack.visible_child = this._library_toolbar_view
             }
             if (type === 'folder') {
                 this._books_view.setFolder(value)
+                this._search_entry.placeholder_text = _('Search in %s…').replace('%s', label)
                 return this._main_stack.visible_child = this._library_toolbar_view
             }
             if (type === 'catalog') return this.showCatalog(value)

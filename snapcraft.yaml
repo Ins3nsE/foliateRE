@@ -1,6 +1,6 @@
-name: foliate
+name: refoliate
 grade: stable
-adopt-info: foliate
+adopt-info: refoliate
 license: GPL-3.0+
 base: core24
 confinement: strict
@@ -13,18 +13,18 @@ layout:
   /usr/lib/$CRAFT_ARCH_TRIPLET/webkitgtk-6.0:
     bind: $SNAP/webkitgtk-platform/usr/lib/$CRAFT_ARCH_TRIPLET/webkitgtk-6.0
 slots:
-  foliate:
+  refoliate:
     interface: dbus
     bus: session
-    name: com.github.johnfactotum.Foliate
+    name: com.github.fornaxdev.REFoliate
 plugs:
   webkitgtk-6-gnome-2404:
     interface: content
     target: $SNAP/webkitgtk-platform
     default-provider: webkitgtk-6-gnome-2404
 apps:
-  foliate:
-    command: usr/bin/foliate
+  refoliate:
+    command: usr/bin/refoliate
     extensions:
       - gnome
     plugs:
@@ -34,14 +34,14 @@ apps:
       - network-status
       - unity7
       - audio-playback
-    desktop: usr/share/applications/com.github.johnfactotum.Foliate.desktop
-    common-id: com.github.johnfactotum.Foliate
+    desktop: usr/share/applications/com.github.fornaxdev.REFoliate.desktop
+    common-id: com.github.fornaxdev.REFoliate
     environment:
       SPEECHD_ADDRESS: "unix_socket:/run/user/$SNAP_UID/speech-dispatcher/speechd.sock"
       LD_LIBRARY_PATH: $SNAP/webkitgtk-platform/usr/lib:$SNAP/webkitgtk-platform/usr/lib/$CRAFT_ARCH_TRIPLET:$LD_LIBRARY_PATH
       GI_TYPELIB_PATH: $SNAP/gnome-platform/usr/lib/$CRAFT_ARCH_TRIPLET/girepository-1.0:$SNAP/gnome-platform/usr/lib/$CRAFT_ARCH_TRIPLET/gjs/girepository-1.0:$SNAP/webkitgtk-platform/usr/lib/$CRAFT_ARCH_TRIPLET/girepository-1.0
 parts:
-  foliate:
+  refoliate:
     plugin: meson
     source: https://github.com/johnfactotum/foliate.git
     source-tag: '3.3.0'
@@ -57,7 +57,7 @@ parts:
     build-snaps:
       - webkitgtk-6-gnome-2404-sdk/latest/stable
     parse-info:
-      - usr/share/metainfo/com.github.johnfactotum.Foliate.metainfo.xml
+      - usr/share/metainfo/com.github.fornaxdev.REFoliate.metainfo.xml
     organize:
       snap/foliate/current/usr: usr
   deps:

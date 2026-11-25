@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist gettext-domain="com.github.johnfactotum.Foliate">
-  <schema id="com.github.johnfactotum.Foliate" path="/com/github/johnfactotum/Foliate/">
-    <child schema="com.github.johnfactotum.Foliate.window" name="window"/>
-    <child schema="com.github.johnfactotum.Foliate.viewer" name="library"/>
-    <child schema="com.github.johnfactotum.Foliate.viewer" name="viewer"/>
+<schemalist gettext-domain="com.github.fornaxdev.REFoliate">
+  <schema id="com.github.fornaxdev.REFoliate" path="/com/github/fornaxdev/REFoliate/">
+    <child schema="com.github.fornaxdev.REFoliate.window" name="window"/>
+    <child schema="com.github.fornaxdev.REFoliate.viewer" name="library"/>
+    <child schema="com.github.fornaxdev.REFoliate.viewer" name="viewer"/>
     <key name="color-scheme" type="i">
       <default>0</default>
     </key>
   </schema>
 
-  <schema id="com.github.johnfactotum.Foliate.window"
-    path="/com/github/johnfactotum/Foliate/window/">
+  <schema id="com.github.fornaxdev.REFoliate.window"
+    path="/com/github/fornaxdev/REFoliate/window/">
     <key name="default-width" type="i">
       <default>1200</default>
     </key>
@@ -25,8 +25,8 @@
     </key>
   </schema>
 
-  <schema id="com.github.johnfactotum.Foliate.library"
-    path="/com/github/johnfactotum/Foliate/library/">
+  <schema id="com.github.fornaxdev.REFoliate.library"
+    path="/com/github/fornaxdev/REFoliate/library/">
     <key name="view-mode" type="s">
       <default>'grid'</default>
     </key>
@@ -38,10 +38,10 @@
     </key>
   </schema>
 
-  <schema id="com.github.johnfactotum.Foliate.viewer"
-    path="/com/github/johnfactotum/Foliate/viewer/">
-    <child schema="com.github.johnfactotum.Foliate.viewer.view" name="view"/>
-    <child schema="com.github.johnfactotum.Foliate.viewer.font" name="font"/>
+  <schema id="com.github.fornaxdev.REFoliate.viewer"
+    path="/com/github/fornaxdev/REFoliate/viewer/">
+    <child schema="com.github.fornaxdev.REFoliate.viewer.view" name="view"/>
+    <child schema="com.github.fornaxdev.REFoliate.viewer.font" name="font"/>
     <key name="fold-sidebar" type="b">
       <default>false</default>
     </key>
@@ -53,8 +53,8 @@
     </key>
   </schema>
 
-  <schema id="com.github.johnfactotum.Foliate.viewer.view"
-    path="/com/github/johnfactotum/Foliate/viewer/view/">
+  <schema id="com.github.fornaxdev.REFoliate.viewer.view"
+    path="/com/github/fornaxdev/REFoliate/viewer/view/">
     <key name="brightness" type="d">
       <default>1</default>
     </key>
@@ -99,8 +99,8 @@
     </key>
   </schema>
 
-  <schema id="com.github.johnfactotum.Foliate.viewer.font"
-    path="/com/github/johnfactotum/Foliate/viewer/font/">
+  <schema id="com.github.fornaxdev.REFoliate.viewer.font"
+    path="/com/github/fornaxdev/REFoliate/viewer/font/">
     <key name="serif" type="s">
       <default>'Serif'</default>
     </key>

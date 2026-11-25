@@ -371,6 +371,7 @@ class Reader {
     }
     #onLoad(e) {
         const { doc, index } = e.detail
+        emit({ type: 'load', index })
         for (const img of doc.querySelectorAll('img'))
             img.addEventListener('dblclick', () => fetch(img.src)
                 .then(res => res.blob())

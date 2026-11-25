@@ -1,9 +1,15 @@
-<img src="data/com.github.johnfactotum.Foliate.svg" align="left" style="margin-right:8px"> 
+<img src="data/com.github.fornaxdev.REFoliate.svg" align="left" style="margin-right:8px"> 
 <br><br>
 
-# Foliate
+# REFoliate
 
 Read books in style.
+
+> A fork of [Foliate](https://github.com/johnfactotum/foliate) by John Factotum.
+>
+> **Changes in this fork:**
+> - Fixed EPUB zoom level resetting to 100% when navigating to a new chapter while the UI still showed the previous zoom percentage.
+> - Renamed app ID (`com.github.fornaxdev.REFoliate`) and binary (`refoliate`) to avoid conflicts with upstream Foliate.
 
 ![Screenshot](data/screenshots/screenshot.png)
 
@@ -94,7 +100,7 @@ GSETTINGS_SCHEMA_DIR=run/share/glib-2.0/schemas ./run/bin/foliate
 
 ### Flatpak
 
-Foliate is available on [Flathub](https://flathub.org/apps/details/com.github.johnfactotum.Foliate).
+Foliate is available on [Flathub](https://flathub.org/apps/details/com.github.fornaxdev.REFoliate).
 
 For developement with Flatpak, use [GNOME Builder](https://wiki.gnome.org/Apps/Builder) to open and run the project.
 

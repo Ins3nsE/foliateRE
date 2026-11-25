@@ -216,6 +216,14 @@ GObject.registerClass({
                 initSelection()
             }
             else if (payload.type === 'pinch-zoom') this.#pinchFactor = payload.scale
+            else if (payload.type === 'load') {
+                const z = this.#webView.zoom_level
+                if (z !== 1) {
+                    // Re-apply zoom_level so newly loaded section iframes inherit it
+                    this.#webView.zoom_level = z > 1 ? z - 1e-6 : z + 1e-6
+                    this.#webView.zoom_level = z
+                }
+            }
             else if (payload.type === 'history-index-change') {
                 this.actionGroup.lookup_action('back').enabled = payload.canGoBack
                 this.actionGroup.lookup_action('forward').enabled = payload.canGoForward

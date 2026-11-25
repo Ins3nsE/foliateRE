@@ -9,6 +9,8 @@ Read books in style.
 >
 > **Changes in this fork:**
 > - Fixed EPUB zoom level resetting to 100% when navigating to a new chapter while the UI still showed the previous zoom percentage.
+> - Added `Ctrl + mouse wheel` zoom support.
+> - Updated application icon and added Fedora RPM spec (`refoliate.spec`).
 > - Renamed app ID (`com.github.fornaxdev.REFoliate`) and binary (`refoliate`) to avoid conflicts with upstream Foliate.
 
 ![Screenshot](data/screenshots/screenshot.png)

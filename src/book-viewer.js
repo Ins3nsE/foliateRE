@@ -249,7 +249,13 @@ GObject.registerClass({
             flags: Gtk.EventControllerScrollFlags.BOTH_AXES,
         }), {
             'scroll-begin': () => isDiscrete = false,
-            'scroll': (_, dx, dy) => {
+            'scroll': (controller, dx, dy) => {
+                if (!this.#dialogOpened
+                && (controller.get_current_event_state() & Gdk.ModifierType.CONTROL_MASK)) {
+                    if (dy < 0 && this.#webView.zoom_level < 4) this.zoomIn()
+                    else if (dy > 0 && this.#webView.zoom_level > 0.2) this.zoomOut()
+                    return true
+                }
                 if (this.#pinchFactor > 1
                 || this.viewSettings.scrolled
                 || this.#dialogOpened) return false

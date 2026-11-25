@@ -10,6 +10,7 @@ Read books in style.
 > **Changes in this fork:**
 > - Fixed EPUB zoom level resetting to 100% when navigating to a new chapter while the UI still showed the previous zoom percentage.
 > - Added `Ctrl + mouse wheel` zoom support.
+> - Added a **Single Page** toggle in the view menu to force switching between one-page and two-page layouts.
 > - Updated application icon and added Fedora RPM spec (`refoliate.spec`).
 > - Renamed app ID (`com.github.fornaxdev.REFoliate`) and binary (`refoliate`) to avoid conflicts with upstream Foliate.
 

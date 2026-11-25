@@ -309,6 +309,18 @@ GObject.registerClass({
         utils.addPropertyActions(this.viewSettings,
             this.viewSettings.keys, this.actionGroup)
 
+        const singlePageAction = new Gio.SimpleAction({
+            name: 'single-page',
+            state: new GLib.Variant('b', this.viewSettings.max_column_count === 1),
+        })
+        singlePageAction.connect('change-state', (_, value) => {
+            this.viewSettings.max_column_count = value.get_boolean() ? 1 : 2
+        })
+        this.viewSettings.connect('notify::max-column-count', () =>
+            singlePageAction.set_state(new GLib.Variant('b',
+                this.viewSettings.max_column_count === 1)))
+        this.actionGroup.add_action(singlePageAction)
+
         this.actionGroup.lookup_action('back').enabled = false
         this.actionGroup.lookup_action('forward').enabled = false
     }

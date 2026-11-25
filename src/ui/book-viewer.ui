@@ -88,6 +88,10 @@
       <attribute name="action">view.scrolled</attribute>
     </item>
     <item>
+      <attribute name="label" translatable="yes">Single Page</attribute>
+      <attribute name="action">view.single-page</attribute>
+    </item>
+    <item>
       <attribute name="label" translatable="yes">Invert Colors in Dark Mode</attribute>
       <attribute name="action">view.invert</attribute>
     </item>

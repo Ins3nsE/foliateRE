@@ -1235,3 +1235,7 @@ msgstr ""
 
 #~ msgid "Viewer"
 #~ msgstr "Просмотрщик"
+
+#: src/ui/book-viewer.ui:91
+msgid "Single Page"
+msgstr "Одна страница"

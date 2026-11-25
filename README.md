@@ -3,145 +3,124 @@
 
 # REFoliate
 
-Read books in style.
+Удобная читалка электронных книг для Linux (GTK 4 / Libadwaita).
 
-> A fork of [Foliate](https://github.com/johnfactotum/foliate) by John Factotum.
->
-> **Changes in this fork:**
-> - Fixed EPUB zoom level resetting to 100% when navigating to a new chapter while the UI still showed the previous zoom percentage.
-> - Saved and restored zoom level per book.
-> - Added `Ctrl + mouse wheel` zoom support.
-> - Added a **Single Page** toggle in the view menu to force switching between one-page and two-page layouts.
-> - Added a headerbar **Stop** button that appears during text-to-speech playback and reveals the headerbar when starting TTS.
-> - Updated application icon and added Fedora RPM spec (`refoliate.spec`).
-> - Renamed app ID (`com.github.fornaxdev.REFoliate`) and binary (`refoliate`) to avoid conflicts with upstream Foliate.
+> Форк [Foliate](https://github.com/johnfactotum/foliate) от John Factotum.  
+> Автор форка: **Chakalov Vladimir** ([Ins3nsE/foliateRE](https://github.com/Ins3nsE/foliateRE)).
 
-![Screenshot](data/screenshots/screenshot.png)
+## Изменения в этом форке
 
-## Installation
+- Исправлен сброс масштаба на 100% в EPUB при переходе на новую главу (когда в интерфейсе оставалось прежнее значение).
+- Добавлено сохранение и восстановление масштаба индивидуально для каждой книги.
+- Добавлено изменение масштаба с помощью `Ctrl + колёсико мыши` (в постраничном режиме и режиме прокрутки).
+- Добавлен переключатель **«Одна страница»** в меню просмотра для принудительного переключения между одностраничным и двухстраничным режимами.
+- Добавлена кнопка **«Стоп»** в верхней панели на время озвучки текста (TTS), а также автоматическое раскрытие верхней панели при запуске «Озвучить отсюда».
+- Обновлена иконка приложения и добавлен spec-файл для сборки RPM-пакета под Fedora ([refoliate.spec](refoliate.spec)).
+- Изменены App ID (`com.github.fornaxdev.REFoliate`) и имя бинарного файла (`refoliate`) во избежание конфликтов с оригинальным Foliate.
 
-### Run Time Dependencies
+![Скриншот](data/screenshots/screenshot.png)
+
+## Установка и сборка
+
+### Зависимости времени выполнения
 
 - `gjs` (>= 1.82)
 - `gtk4` (>= 4.12)
-- `libadwaita` (>= 1.8; `gir1.2-adw-1` in Debian-based distros)
-- `webkitgtk-6.0` (`webkitgtk6.0` in Fedora; `gir1.2-webkit-6.0` in Debian-based distros)
+- `libadwaita` (>= 1.8; `gir1.2-adw-1` в Debian/Ubuntu)
+- `webkitgtk-6.0` (`webkitgtk6.0` в Fedora; `gir1.2-webkit-6.0` в Debian/Ubuntu)
 
-#### Optional Dependencies
+#### Дополнительные зависимости
 
-To enable auto-hyphenation, you will need to install hyphenation rules, e.g., `hyphen-en` for English, `hyphen-fr` for French, etc. (which strictly speaking are optional dependencies for WebkitGTK, not Foliate itself).
+- Для автоматического переноса слов установите словари переносов, например `hyphen-ru`, `hyphen-en` и т.д. (зависимость WebKitGTK).
+- Для озвучки текста (TTS) установите `speech-dispatcher` и голосовой модуль, например `espeak-ng` (`speech-dispatcher-espeak-ng` в Fedora).
+- Для отслеживания расположения файлов может использоваться `tracker` (>= 3) и `tracker-miners`.
 
-For text-to-speech support, install `speech-dispatcher` and output modules such as `espeak-ng`.
+### Получение исходного кода
 
-If installed, `tracker` (>= 3; `gir1.2-tracker-3.0` in Debian-based distros) and `tracker-miners` can be used to track the locations of files.
+Репозиторий использует git-сабмодуль `src/foliate-js`. Клонируйте проект с флагом `--recurse-submodules`:
 
-### Obtaining the Source
-
-The repo uses git submodules. Before running or installing, make sure you clone the whole thing with `--recurse-submodules`:
-
-```
-git clone --recurse-submodules https://github.com/johnfactotum/foliate.git 
+```bash
+git clone --recurse-submodules https://github.com/Ins3nsE/foliateRE.git
 ```
 
-Or download the tarball (the `.tar.xz` file) from the [Releases](https://github.com/johnfactotum/foliate/releases) page.
+### Запуск без сборки и установки
 
-### Run without Building or Installing
+Приложение можно запустить напрямую из дерева исходников:
 
-It's possible to run directly from the source tree without building or installing. Simply run
-
-```
-gjs -m src/main.js
-```
-
-This can be useful if you just want to quickly try out Foliate or test a change.
-
-But note that this will run it without using GSettings, so settings will not be saved. To solve this, you can compile the schema by running
-
-```
+```bash
 glib-compile-schemas data
-```
-
-Then you can set the schema directory when running the app:
-
-```
 GSETTINGS_SCHEMA_DIR=data gjs -m src/main.js
 ```
 
-### Building and Installing from Source
+### Сборка и установка из исходников
 
-The following dependencies are required for building:
-
+Для сборки потребуются:
 - `meson` (>= 0.59)
+- `ninja-build`
 - `pkg-config`
 - `gettext`
 
-To install, run the following commands:
+Установка в систему:
 
-```
+```bash
 meson setup build
 sudo ninja -C build install
 ```
 
-To uninstall, run
+Удаление:
 
-```
+```bash
 sudo ninja -C build uninstall
 ```
 
-#### Installing to a Local Directory
+#### Локальная установка без прав root
 
-By default Meson installs to `/usr/local`. You can install without root permissions by choosing a local prefix, such as `$PWD/run`:
-
-```
+```bash
 meson setup build --prefix $PWD/run
 ninja -C build install
+GSETTINGS_SCHEMA_DIR=run/share/glib-2.0/schemas ./run/bin/refoliate
 ```
 
-You can then run it with
+### Сборка RPM-пакета для Fedora
 
-```
-GSETTINGS_SCHEMA_DIR=run/share/glib-2.0/schemas ./run/bin/foliate
-```
-
-### Flatpak
-
-Foliate is available on [Flathub](https://flathub.org/apps/details/com.github.fornaxdev.REFoliate).
-
-For developement with Flatpak, use [GNOME Builder](https://wiki.gnome.org/Apps/Builder) to open and run the project.
-
-### Snap
-
-Foliate is available on the [Snap Store](https://snapcraft.io/foliate). To install:
-
-```
-sudo snap install foliate
+1. Установите сборочные зависимости:
+```bash
+sudo dnf install -y rpm-build rpmdevtools meson ninja-build gettext glib2-devel gjs-devel desktop-file-utils appstream
 ```
 
-## Screenshots
+2. Подготовьте архив исходников и соберите пакет:
+```bash
+rpmdev-setuptree
+tar --exclude=.git -czf ~/rpmbuild/SOURCES/refoliate-4.0.1.tar.gz --transform 's,^\.,refoliate-4.0.1,' .
+rpmbuild -ba refoliate.spec
+```
 
-![Dark mode](data/screenshots/dark.png)
+3. Установите собранный пакет:
+```bash
+sudo dnf install ~/rpmbuild/RPMS/noarch/refoliate-4.0.1-1.*.noarch.rpm
+```
 
-![Wikipedia lookup](data/screenshots/lookup.png)
+## Скриншоты
 
-![Book metadata](data/screenshots/about.png)
+![Тёмная тема](data/screenshots/dark.png)
 
-![Annotations](data/screenshots/annotations.png)
+![Поиск в Википедии](data/screenshots/lookup.png)
 
-![Popup footnote](data/screenshots/footnote.png)
+![Метаданные книги](data/screenshots/about.png)
 
-![Vertical writing](data/screenshots/vertical.png)
+![Аннотации](data/screenshots/annotations.png)
 
-## License
+![Всплывающие сноски](data/screenshots/footnote.png)
 
-This program is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](https://www.gnu.org/licenses/gpl.html) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+![Вертикальное письмо](data/screenshots/vertical.png)
 
-The following JavaScript libraries are bundled in this software:
+## Лицензия
 
-- [foliate-js](https://github.com/johnfactotum/foliate-js), which is MIT licensed.
-- [zip.js](https://github.com/gildas-lormeau/zip.js), which is licensed under the BSD-3-Clause license.
-- [fflate](https://github.com/101arrowz/fflate), which is MIT licensed.
-- [PDF.js](https://github.com/mozilla/pdf.js), which is licensed under Apache License 2.0.
+Эта программа является свободным программным обеспечением: вы можете распространять её и/или модифицировать на условиях [GNU General Public License](https://www.gnu.org/licenses/gpl.html) версии 3 или (по вашему выбору) любой более поздней версии.
 
----
+В составе приложения используются следующие JavaScript-библиотеки:
 
-<a href="https://www.buymeacoffee.com/johnfactotum" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+- [foliate-js](https://github.com/johnfactotum/foliate-js) — лицензия MIT.
+- [zip.js](https://github.com/gildas-lormeau/zip.js) — лицензия BSD-3-Clause.
+- [fflate](https://github.com/101arrowz/fflate) — лицензия MIT.
+- [PDF.js](https://github.com/mozilla/pdf.js) — лицензия Apache License 2.0.

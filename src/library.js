@@ -176,6 +176,7 @@ const BookList = GObject.registerClass({
         const cover = Gio.File.new_for_path(pkg.cachepath(name.replace('.json', '.png')))
         const id = decodeURIComponent(name.replace('.json', ''))
         this.#uriStore.delete(id)
+        setBookFolder(file, null)
         for (const f of [file, cover]) try { f.delete(null) } catch {}
         for (const [i, el] of utils.gliter(this)) if (el === file) this.remove(i)
     }
@@ -231,6 +232,7 @@ const BookItem = GObject.registerClass({
         'export-book': { param_types: [Gio.File.$gtype] },
         'book-info': { param_types: [Gio.File.$gtype] },
         'open-external-app': { param_types: [Gio.File.$gtype] },
+        'move-to-folder': { param_types: [Gio.File.$gtype] },
     },
 }, class extends Gtk.Box {
     #item
@@ -242,6 +244,7 @@ const BookItem = GObject.registerClass({
             'export': () => this.emit('export-book', this.#item),
             'info': () => this.emit('book-info', this.#item),
             'open-external-app': () => this.emit('open-external-app', this.#item),
+            'move-to-folder': () => this.emit('move-to-folder', this.#item),
         }))
     }
     update(item, data, cover) {
@@ -263,6 +266,7 @@ const BookRow = GObject.registerClass({
         'export-book': { param_types: [Gio.File.$gtype] },
         'book-info': { param_types: [Gio.File.$gtype] },
         'open-external-app': { param_types: [Gio.File.$gtype] },
+        'move-to-folder': { param_types: [Gio.File.$gtype] },
     },
 }, class extends Gtk.Box {
     #item
@@ -274,6 +278,7 @@ const BookRow = GObject.registerClass({
             'export': () => this.emit('export-book', this.#item),
             'info': () => this.emit('book-info', this.#item),
             'open-external-app': () => this.emit('open-external-app', this.#item),
+            'move-to-folder': () => this.emit('move-to-folder', this.#item),
         }))
     }
     update(item, data) {
@@ -322,6 +327,8 @@ GObject.registerClass({
     },
 }, class extends Gtk.Stack {
     #done = false
+    #folderId = null
+    #searchQuery = ''
     #filter = new Gtk.CustomFilter()
     #filterModel = utils.connect(new Gtk.FilterListModel({ filter: this.#filter }),
         { 'items-changed': () => this.#update() })
@@ -339,6 +346,7 @@ GObject.registerClass({
             makeBookInfoWindow(this.get_root(), metadata, cover)
         },
         'open-external-app': (_, file) => this.openWithExternalApp(getBooks().getBook(file)),
+        'move-to-folder': (_, file) => this.moveToFolder(file),
     }
     actionGroup = utils.addMethods(this, {
         props: ['view-mode'],
@@ -416,9 +424,10 @@ GObject.registerClass({
         const cover = getCover && identifier ? books.readCover(identifier) : null
         return { cover, data }
     }
-    search(text) {
-        const q = text.trim().toLowerCase()
-        if (!q) {
+    #applyFilter() {
+        const q = this.#searchQuery
+        const folderId = this.#folderId
+        if (!q && !folderId) {
             this.#filter.set_filter_func(null)
             return
         }
@@ -426,10 +435,47 @@ GObject.registerClass({
         const fields = ['title', 'creator', 'description']
         const { readFile } = this.#filterModel.model
         this.#filter.set_filter_func(file => {
+            if (folderId && getBookFolder(file) !== folderId) return false
+            if (!q) return true
             const { metadata } = readFile(file)
             if (!metadata) return false
             return fields.some(field => matchString(metadata[field], q))
         })
+    }
+    setFolder(folderId) {
+        this.#folderId = folderId ?? null
+        this.#applyFilter()
+    }
+    refreshFilter() {
+        this.#filter.changed(Gtk.FilterChange.DIFFERENT)
+    }
+    search(text) {
+        this.#searchQuery = text.trim().toLowerCase()
+        this.#applyFilter()
+    }
+    moveToFolder(file) {
+        const { window, button } = this.root.actionDialog()
+        window.title = _('Move to Folder')
+        button.visible = false
+        const currentFolder = getBookFolder(file)
+        const page = new Adw.PreferencesPage()
+        const group = new Adw.PreferencesGroup()
+        const makeRow = (title, folderId) => {
+            const row = new Adw.ActionRow({ title, activatable: true })
+            if (currentFolder === folderId)
+                row.add_suffix(new Gtk.Image({ icon_name: 'object-select-symbolic' }))
+            row.connect('activated', () => {
+                setBookFolder(file, folderId)
+                this.refreshFilter()
+                window.close()
+            })
+            return row
+        }
+        group.add(makeRow(_('No Folder (All Books)'), null))
+        for (const folder of getFolders()) group.add(makeRow(folder.name, folder.id))
+        page.add(group)
+        window.content.content = page
+        window.show()
     }
     removeBook(file) {
         const dialog = new Adw.AlertDialog({
@@ -649,6 +695,17 @@ GObject.registerClass({
 })
 
 const catalogsStore = new utils.JSONStorage(pkg.datapath('catalogs'), 'catalogs', 2)
+const foldersStore = new utils.JSONStorage(pkg.datapath('folders'), 'folders', 2)
+
+const bookFolders = new Map(Object.entries(foldersStore.get('assignments', {})))
+const getBookFolder = file => bookFolders.get(file.get_basename()) ?? null
+const setBookFolder = (file, folderId) => {
+    const key = file.get_basename()
+    if (folderId) bookFolders.set(key, folderId)
+    else bookFolders.delete(key)
+    foldersStore.set('assignments', Object.fromEntries(bookFolders))
+}
+const getFolders = () => exportFolderItems()
 
 const SidebarItem = utils.makeDataClass('FoliateSidebarItem', {
     'type': 'string',
@@ -664,6 +721,7 @@ const SidebarRow = GObject.registerClass({
     }),
     Signals: {
         'remove-catalog': { param_types: [GObject.TYPE_OBJECT] },
+        'remove-folder': { param_types: [GObject.TYPE_OBJECT] },
     },
 }, class extends Gtk.Box {
     #icon = new Gtk.Image()
@@ -689,7 +747,8 @@ const SidebarRow = GObject.registerClass({
 
         this.insert_action_group('catalog-item', utils.addSimpleActions({
             'rename': () => this.rename(),
-            'remove': () => this.emit('remove-catalog', this.item),
+            'remove': () => this.emit(this.item.type === 'folder'
+                ? 'remove-folder' : 'remove-catalog', this.item),
         }))
 
         this.#popover.set_parent(this)
@@ -699,7 +758,7 @@ const SidebarRow = GObject.registerClass({
             button: Gdk.BUTTON_SECONDARY,
         }), {
             'pressed': (_, __, x, y) => {
-                if (this.item.type === 'catalog') {
+                if (this.item.type === 'catalog' || this.item.type === 'folder') {
                     this.#popover.pointing_to = new Gdk.Rectangle({ x, y })
                     this.#popover.popup()
                 }
@@ -711,6 +770,7 @@ const SidebarRow = GObject.registerClass({
         const submit = () => {
             const text = entry.text.trim()
             if (!text) return
+            if (this.item.type === 'folder' && hasFolderName(text, this.item.value)) return
             this.item.set_property('label', text)
             window.close()
         }
@@ -722,8 +782,19 @@ const SidebarRow = GObject.registerClass({
         const entry = utils.connect(new Adw.EntryRow({
             title: _('Name'),
             text: this.item.label,
-            input_purpose: Gtk.InputPurpose.URL,
-        }), { 'entry-activated': submit })
+            input_purpose: this.item.type === 'folder'
+                ? Gtk.InputPurpose.FREE_FORM : Gtk.InputPurpose.URL,
+        }), {
+            'entry-activated': submit,
+            'changed': () => {
+                const text = entry.text.trim()
+                const duplicate = this.item.type === 'folder'
+                    && Boolean(text) && hasFolderName(text, this.item.value)
+                if (duplicate) entry.add_css_class('error')
+                else entry.remove_css_class('error')
+                button.sensitive = Boolean(text) && !duplicate
+            },
+        })
         group.add(entry)
         page.add(group)
         window.content.content = page
@@ -740,10 +811,72 @@ sidebarListModel.append(new SidebarItem({
 }))
 sidebarListModel.append(new SidebarItem({
     type: 'action',
+    icon: 'folder-new-symbolic',
+    label: _('New Folder…'),
+    value: 'add-folder',
+}))
+sidebarListModel.append(new SidebarItem({
+    type: 'action',
     icon: 'list-add-symbolic',
     label: _('Add Catalog…'),
     value: 'add-catalog',
 }))
+
+const exportFolderItems = () =>
+    Array.from(utils.gliter(sidebarListModel), ([, item]) => item.type === 'folder' ? {
+        id: item.value,
+        name: item.label,
+    } : null).filter(x => x)
+
+const hasFolderName = (name, excludeId = null) => {
+    const normalized = name.trim().toLowerCase()
+    return exportFolderItems().some(f =>
+        f.id !== excludeId && f.name.trim().toLowerCase() === normalized)
+}
+
+const saveFolders = () => foldersStore.set('folders', exportFolderItems())
+
+const addFolderItem = (name, id) => {
+    const item = new SidebarItem({
+        type: 'folder',
+        icon: 'folder-symbolic',
+        label: name,
+        value: id,
+    })
+    item.connectAll(saveFolders)
+    let insertIndex = 1
+    for (const [i, el] of utils.gliter(sidebarListModel)) {
+        if (el.value === 'add-folder') {
+            insertIndex = i
+            break
+        }
+    }
+    sidebarListModel.insert(insertIndex, item)
+}
+
+const addFolder = name => {
+    const id = GLib.uuid_string_random()
+    addFolderItem(name, id)
+    saveFolders()
+    return id
+}
+
+const removeFolder = id => {
+    for (const [i, item] of utils.gliter(sidebarListModel))
+        if (item.type === 'folder' && item.value === id) {
+            sidebarListModel.remove(i)
+            break
+        }
+    for (const [key, val] of bookFolders.entries())
+        if (val === id) bookFolders.delete(key)
+    foldersStore.set('assignments', Object.fromEntries(bookFolders))
+    saveFolders()
+}
+
+for (const folder of foldersStore.get('folders', [])) {
+    if (typeof folder.name === 'string' && typeof folder.id === 'string')
+        addFolderItem(folder.name, folder.id)
+}
 
 const exportCatalogItems = () =>
     Array.from(utils.gliter(sidebarListModel), ([, item]) => item.type === 'catalog' ? {
@@ -866,6 +999,19 @@ export const Library = GObject.registerClass({
                         uri: item.value,
                     }) }))
                 },
+                'remove-folder': (self, item) => {
+                    const selected = this._sidebar_list_box.get_selected_row()?.child?.item
+                    removeFolder(item.value)
+                    if (selected === item) {
+                        this._sidebar_list_box.select_row(
+                            this._sidebar_list_box.get_row_at_index(0))
+                        this._books_view.setFolder(null)
+                        this._main_stack.visible_child = this._library_toolbar_view
+                    } else this._books_view.refreshFilter()
+                    this.root.add_toast(new Adw.Toast({
+                        title: _('Folder removed'),
+                    }))
+                },
             })
             if (item.type === 'catalog') {
                 child.add_controller(utils.connect(new Gtk.DragSource({
@@ -881,12 +1027,20 @@ export const Library = GObject.registerClass({
                 }))
             }
             return new Gtk.ListBoxRow({ child,
-                selectable: item.value !== 'add-catalog' })
+                selectable: item.value !== 'add-catalog' && item.value !== 'add-folder' })
         })
         this._sidebar_list_box.connect('row-activated', (__, row) => {
             const { type, value } = row.child.item
             if (value === 'add-catalog') return this.addCatalog().catch(e => console.error(e))
-            if (value === 'library') return this._main_stack.visible_child = this._library_toolbar_view
+            if (value === 'add-folder') return this.addFolder()
+            if (value === 'library') {
+                this._books_view.setFolder(null)
+                return this._main_stack.visible_child = this._library_toolbar_view
+            }
+            if (type === 'folder') {
+                this._books_view.setFolder(value)
+                return this._main_stack.visible_child = this._library_toolbar_view
+            }
             if (type === 'catalog') return this.showCatalog(value)
         })
         this._sidebar_list_box.select_row(this._sidebar_list_box.get_row_at_index(0))
@@ -931,6 +1085,38 @@ export const Library = GObject.registerClass({
             }
         })
         this.showCatalog(url)
+    }
+    addFolder() {
+        const { window, button } = this.root.actionDialog()
+        const submit = () => {
+            const name = entry.text.trim()
+            if (!name || hasFolderName(name)) return
+            addFolder(name)
+            window.close()
+        }
+        window.title = _('New Folder')
+        button.label = _('Create')
+        button.sensitive = false
+        button.connect('clicked', submit)
+        const page = new Adw.PreferencesPage()
+        const group = new Adw.PreferencesGroup()
+        const entry = utils.connect(new Adw.EntryRow({
+            title: _('Name'),
+        }), {
+            'entry-activated': submit,
+            'changed': () => {
+                const name = entry.text.trim()
+                const duplicate = Boolean(name) && hasFolderName(name)
+                if (duplicate) entry.add_css_class('error')
+                else entry.remove_css_class('error')
+                button.sensitive = Boolean(name) && !duplicate
+            },
+        })
+        group.add(entry)
+        page.add(group)
+        window.content.content = page
+        window.show()
+        entry.grab_focus()
     }
     async addCatalog() {
         let text = ''

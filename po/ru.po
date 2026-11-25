@@ -1239,3 +1239,31 @@ msgstr ""
 #: src/ui/book-viewer.ui:91
 msgid "Single Page"
 msgstr "Одна страница"
+
+#: src/ui/book-item.ui:23 src/ui/book-row.ui:23
+msgid "Move to Folder…"
+msgstr "Переместить в папку…"
+
+#: src/library.js:461
+msgid "Move to Folder"
+msgstr "Переместить в папку"
+
+#: src/library.js:476
+msgid "No Folder (All Books)"
+msgstr "Без папки (Все книги)"
+
+#: src/library.js:805
+msgid "New Folder…"
+msgstr "Новая папка…"
+
+#: src/library.js:1080
+msgid "New Folder"
+msgstr "Новая папка"
+
+#: src/library.js:1081
+msgid "Create"
+msgstr "Создать"
+
+#: src/library.js:995
+msgid "Folder removed"
+msgstr "Папка удалена"

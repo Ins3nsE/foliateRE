@@ -19,6 +19,10 @@
       <attribute name="label" translatable="yes">Export Annotations…</attribute>
       <attribute name="action">book-item.export</attribute>
     </item>
+    <item>
+      <attribute name="label" translatable="yes">Move to Folder…</attribute>
+      <attribute name="action">book-item.move-to-folder</attribute>
+    </item>
   </section>
   <section>
     <item>

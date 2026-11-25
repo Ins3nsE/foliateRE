@@ -539,7 +539,7 @@ export const BookViewer = GObject.registerClass({
         'error-page', 'error-page-expander', 'error-page-details',
         'view', 'flap', 'breakpoint-bin', 'sidebar', 'resize-handle',
         'headerbar-revealer', 'navbar-revealer',
-        'book-menu-button', 'bookmark-button',
+        'book-menu-button', 'bookmark-button', 'tts-stop-button',
         'view-popover', 'zoom-button',
         'navbar',
         'library-button', 'pin-button', 'sidebar-stack',
@@ -579,8 +579,10 @@ export const BookViewer = GObject.registerClass({
         utils.bindSettings('viewer', this, ['fold-sidebar', 'highlight-color'])
         this._view.fontSettings.bindSettings('viewer.font')
         this._view.viewSettings.bindSettings('viewer.view')
-        this._view.webView.connect('notify::zoom-level', webView =>
-            this._zoom_button.label = format.percent(webView.zoom_level))
+        this._view.webView.connect('notify::zoom-level', webView => {
+            this._zoom_button.label = format.percent(webView.zoom_level)
+            this.#data?.storage.set('zoom', webView.zoom_level)
+        })
         this._zoom_button.label = format.percent(this._view.webView.zoom_level)
 
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(),
@@ -745,7 +747,11 @@ export const BookViewer = GObject.registerClass({
             'highlight': (_, mark) => this._view.ttsSetMark(mark),
             // FIXME: check if at end
             'next-section': () => this._view.next().then(() => true),
+            'state-change': (_, state) =>
+                this._tts_stop_button.visible = state !== 'stopped',
         })
+        this._tts_stop_button.connect('clicked', () =>
+            this._navbar.tts_box.stop())
         utils.connect(this._navbar.media_overlay_box, {
             'start': () => this._view.mediaOverlayStart(),
             'pause': () => this._view.mediaOverlayPause(),
@@ -859,6 +865,9 @@ export const BookViewer = GObject.registerClass({
         const { identifier } = book.metadata
         if (identifier) {
             this.#data = await dataStore.get(identifier, this._view)
+            const zoom = this.#data.storage.get('zoom', 1)
+            if (zoom !== this._view.webView.zoom_level)
+                this._view.webView.zoom_level = zoom
             const { annotations, bookmarks } = this.#data
             this._annotation_view.setupModel(annotations)
             this._bookmark_view.setupModel(bookmarks)
@@ -979,8 +988,10 @@ export const BookViewer = GObject.registerClass({
                         : format.vprintf(_('‘%s’'), [text])
             utils.setClipboardText(result, this.root)
         }
-        else if (action === 'speak-from-here')
+        else if (action === 'speak-from-here') {
             this._navbar.tts_box.speak(payload.ssml)
+            this._headerbar_revealer.reveal_child = true
+        }
     }
     #createOverlay({ index }) {
         if (!this.#data) return

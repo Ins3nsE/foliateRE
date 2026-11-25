@@ -23,6 +23,7 @@ GObject.registerClass({
             return_type: GObject.TYPE_JSOBJECT,
         },
         'next-section': { return_type: GObject.TYPE_JSOBJECT },
+        'state-change': { param_types: [GObject.TYPE_STRING] },
     },
     InternalChildren: [
         'tts-rate-scale', 'tts-pitch-scale',
@@ -59,6 +60,7 @@ GObject.registerClass({
         this._play_button.icon_name = state === 'playing'
             ? 'media-playback-pause-symbolic'
             : 'media-playback-start-symbolic'
+        this.emit('state-change', state)
     }
     #init() {
         return ssip.stop().then(() => this.emit('init'))
@@ -169,6 +171,7 @@ GObject.registerClass({
         this._play_button.icon_name = state === 'playing'
             ? 'media-playback-pause-symbolic'
             : 'media-playback-start-symbolic'
+        this.emit('state-change', state)
     }
     play() {
         if (this.#state !== 'playing') this.start()

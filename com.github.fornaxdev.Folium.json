@@ -1,9 +1,9 @@
 {
-    "app-id" : "com.github.fornaxdev.REFoliate",
+    "app-id" : "com.github.fornaxdev.Folium",
     "runtime" : "org.gnome.Sdk",
     "runtime-version" : "49",
     "sdk" : "org.gnome.Sdk",
-    "command" : "refoliate",
+    "command" : "folium",
     "finish-args" : [
         "--share=network",
         "--share=ipc",
@@ -15,7 +15,7 @@
     ],
     "modules" : [
         {
-            "name" : "refoliate",
+            "name" : "folium",
             "buildsystem" : "meson",
             "sources" : [
                 {

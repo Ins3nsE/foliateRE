@@ -1271,3 +1271,11 @@ msgstr "Папка удалена"
 #: src/library.js:1032
 msgid "Search in %s…"
 msgstr "Поиск в %s…"
+
+#: src/main.js:28
+msgid "Folium"
+msgstr "Folium"
+
+#: src/ui/book-viewer.ui:35 src/ui/library.ui:42
+msgid "About Folium"
+msgstr "О Folium"

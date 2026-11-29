@@ -1,7 +1,7 @@
-<img src="data/com.github.fornaxdev.REFoliate.svg" align="left" style="margin-right:8px"> 
+<img src="data/com.github.fornaxdev.Folium.svg" align="left" style="margin-right:8px"> 
 <br><br>
 
-# REFoliate
+# Folium
 
 Удобная читалка электронных книг для Linux (GTK 4 / Libadwaita).
 
@@ -16,8 +16,6 @@
 - Добавлен переключатель **«Одна страница»** в меню просмотра для принудительного переключения между одностраничным и двухстраничным режимами.
 - Добавлена кнопка **«Стоп»** в верхней панели на время озвучки текста (TTS), а также автоматическое раскрытие верхней панели при запуске «Озвучить отсюда».
 - Добавлены **папки в библиотеке**: создание, переименование (с защитой от дубликатов имён) и удаление папок, перемещение книг в папки через контекстное меню и фильтрация/поиск по папкам.
-- Обновлена иконка приложения и добавлен spec-файл для сборки RPM-пакета под Fedora ([refoliate.spec](refoliate.spec)).
-- Изменены App ID (`com.github.fornaxdev.REFoliate`) и имя бинарного файла (`refoliate`) во избежание конфликтов с оригинальным Foliate.
 
 ![Скриншот](data/screenshots/screenshot.png)
 
@@ -79,7 +77,7 @@ sudo ninja -C build uninstall
 ```bash
 meson setup build --prefix $PWD/run
 ninja -C build install
-GSETTINGS_SCHEMA_DIR=run/share/glib-2.0/schemas ./run/bin/refoliate
+GSETTINGS_SCHEMA_DIR=run/share/glib-2.0/schemas ./run/bin/folium
 ```
 
 ### Сборка RPM-пакета для Fedora
@@ -92,13 +90,13 @@ sudo dnf install -y rpm-build rpmdevtools meson ninja-build gettext glib2-devel 
 2. Подготовьте архив исходников и соберите пакет:
 ```bash
 rpmdev-setuptree
-tar --exclude=.git -czf ~/rpmbuild/SOURCES/refoliate-4.0.1.tar.gz --transform 's,^\.,refoliate-4.0.1,' .
-rpmbuild -ba refoliate.spec
+tar --exclude=.git -czf ~/rpmbuild/SOURCES/folium-4.0.1.tar.gz --transform 's,^\.,folium-4.0.1,' .
+rpmbuild -ba folium.spec
 ```
 
 3. Установите собранный пакет:
 ```bash
-sudo dnf install ~/rpmbuild/RPMS/noarch/refoliate-4.0.1-1.*.noarch.rpm
+sudo dnf install ~/rpmbuild/RPMS/noarch/folium-4.0.1-1.*.noarch.rpm
 ```
 
 ## Скриншоты

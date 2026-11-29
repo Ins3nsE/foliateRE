@@ -29,7 +29,7 @@ Session: ${GLib.getenv('XDG_SESSION_DESKTOP') ?? 'UNknown'} (${GLib.getenv('XDG_
 Language: ${GLib.getenv('LANG') ?? 'Unknown'}
 
 Versions:
-- REFoliate ${pkg.version}
+- Folium ${pkg.version}
 - GJS ${getGJSVersion()}
 - GTK ${getImportVersion(Gtk)}
 - Adwaita ${getImportVersion(imports.gi.Adw)}

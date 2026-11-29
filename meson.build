@@ -1,4 +1,4 @@
-project('com.github.fornaxdev.REFoliate',
+project('com.github.fornaxdev.Folium',
     version: '4.0.1',
     meson_version: '>= 0.59.0',
 )

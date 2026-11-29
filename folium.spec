@@ -1,7 +1,7 @@
-Name:           refoliate
+Name:           folium
 Version:        4.0.1
 Release:        1%{?dist}
-Summary:        Read e-books in style (REFoliate fork)
+Summary:        Read e-books in style (Folium fork)
 
 License:        GPL-3.0-or-later AND MIT AND BSD-3-Clause AND Apache-2.0
 URL:            https://github.com/Ins3nsE/foliateRE
@@ -24,7 +24,7 @@ Requires:       webkitgtk6.0 >= 2.40.1
 Requires:       hicolor-icon-theme
 
 %description
-REFoliate is a fork of Foliate, a modern e-book reader tailored for GNOME.
+Folium is a fork of Foliate, a modern e-book reader tailored for GNOME.
 Supports EPUB, MOBI, KF8, FB2, CBZ, and more.
 
 %prep
@@ -36,22 +36,22 @@ Supports EPUB, MOBI, KF8, FB2, CBZ, and more.
 
 %install
 %meson_install
-%find_lang com.github.fornaxdev.REFoliate
+%find_lang com.github.fornaxdev.Folium
 
 %check
 %meson_test
 
-%files -f com.github.fornaxdev.REFoliate.lang
+%files -f com.github.fornaxdev.Folium.lang
 %license COPYING
 %doc README.md
-%{_bindir}/refoliate
-%{_datadir}/com.github.fornaxdev.REFoliate/
-%{_datadir}/applications/com.github.fornaxdev.REFoliate.desktop
-%{_datadir}/metainfo/com.github.fornaxdev.REFoliate.metainfo.xml
-%{_datadir}/glib-2.0/schemas/com.github.fornaxdev.REFoliate.gschema.xml
-%{_datadir}/icons/hicolor/scalable/apps/com.github.fornaxdev.REFoliate.svg
-%{_datadir}/icons/hicolor/symbolic/apps/com.github.fornaxdev.REFoliate-symbolic.svg
+%{_bindir}/folium
+%{_datadir}/com.github.fornaxdev.Folium/
+%{_datadir}/applications/com.github.fornaxdev.Folium.desktop
+%{_datadir}/metainfo/com.github.fornaxdev.Folium.metainfo.xml
+%{_datadir}/glib-2.0/schemas/com.github.fornaxdev.Folium.gschema.xml
+%{_datadir}/icons/hicolor/scalable/apps/com.github.fornaxdev.Folium.svg
+%{_datadir}/icons/hicolor/symbolic/apps/com.github.fornaxdev.Folium-symbolic.svg
 
 %changelog
 * Wed Nov 25 2026 Chakalov Vladimir <vladimirchakalov@gmail.com> - 4.0.1-1
-- Initial REFoliate 4.0.1 package
+- Initial Folium 4.0.1 package

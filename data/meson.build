@@ -1,6 +1,6 @@
 desktop_file = i18n.merge_file(
-  input: 'com.github.fornaxdev.REFoliate.desktop.in',
-  output: 'com.github.fornaxdev.REFoliate.desktop',
+  input: 'com.github.fornaxdev.Folium.desktop.in',
+  output: 'com.github.fornaxdev.Folium.desktop',
   type: 'desktop',
   po_dir: '../po',
   install: true,
@@ -15,8 +15,8 @@ if desktop_utils.found()
 endif
 
 appstream_file = i18n.merge_file(
-  input: 'com.github.fornaxdev.REFoliate.metainfo.xml.in',
-  output: 'com.github.fornaxdev.REFoliate.metainfo.xml',
+  input: 'com.github.fornaxdev.Folium.metainfo.xml.in',
+  output: 'com.github.fornaxdev.Folium.metainfo.xml',
   po_dir: '../po',
   install: true,
   install_dir: join_paths(get_option('datadir'), 'metainfo')
@@ -29,7 +29,7 @@ if appstreamcli.found()
   )
 endif
 
-install_data('com.github.fornaxdev.REFoliate.gschema.xml',
+install_data('com.github.fornaxdev.Folium.gschema.xml',
   install_dir: join_paths(get_option('datadir'), 'glib-2.0/schemas')
 )
 
@@ -40,9 +40,9 @@ if compile_schemas.found()
   )
 endif
 
-install_data('com.github.fornaxdev.REFoliate.svg',
+install_data('com.github.fornaxdev.Folium.svg',
   install_dir: join_paths(get_option('datadir'), 'icons/hicolor/scalable/apps')
 )
-install_data('com.github.fornaxdev.REFoliate-symbolic.svg',
+install_data('com.github.fornaxdev.Folium-symbolic.svg',
   install_dir: join_paths(get_option('datadir'), 'icons/hicolor/symbolic/apps')
 )

@@ -456,12 +456,12 @@ export const Application = GObject.registerClass({
             // they will be shown in the "About" dialog
             translator_credits: _('translator-credits'),
             license_type: Gtk.License.GPL_3_0,
-            website: 'https://github.com/Ins3nsE/foliateRE',
-            issue_url: 'https://github.com/Ins3nsE/foliateRE/issues',
-            support_url: 'https://github.com/Ins3nsE/foliateRE/blob/gtk4/docs/faq.md',
+            website: 'https://github.com/Ins3nsE/folium',
+            issue_url: 'https://github.com/Ins3nsE/folium/issues',
+            support_url: 'https://github.com/Ins3nsE/folium/blob/gtk4/docs/faq.md',
             debug_info: getDebugInfo(),
         })
-        win.add_link(_('Source Code'), 'https://github.com/Ins3nsE/foliateRE')
+        win.add_link(_('Source Code'), 'https://github.com/Ins3nsE/folium')
         win.add_link('Foliate (Original)', 'https://github.com/johnfactotum/foliate')
         win.add_legal_section('foliate-js', null, Gtk.License.MIT_X11, null)
         win.add_legal_section('zip.js',

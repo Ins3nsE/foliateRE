@@ -12,9 +12,9 @@ Build-Depends: debhelper-compat(=13),
 	appstream
 Standards-Version: 4.5.0
 Rules-Requires-Root: no
-Homepage: https://github.com/Ins3nsE/foliateRE
-Vcs-Browser: https://github.com/Ins3nsE/foliateRE
-Vcs-Git: https://github.com/Ins3nsE/foliateRE.git
+Homepage: https://github.com/Ins3nsE/folium
+Vcs-Browser: https://github.com/Ins3nsE/folium
+Vcs-Git: https://github.com/Ins3nsE/folium.git
 
 Package: folium
 Architecture: all

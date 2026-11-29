@@ -1,3 +1,3 @@
 version=4
 opts=filenamemangle=s/.+\/v?(\d\S+)\.tar\.gz/folium-$1\.tar\.gz/ \
-  https://github.com/Ins3nsE/foliateRE/tags .*/?(\d\.\d.\d)\.tar\.gz
+  https://github.com/Ins3nsE/folium/tags .*/?(\d\.\d.\d)\.tar\.gz

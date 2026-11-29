@@ -6,7 +6,7 @@
 Удобная читалка электронных книг для Linux (GTK 4 / Libadwaita).
 
 > Форк [Foliate](https://github.com/johnfactotum/foliate) от John Factotum.  
-> Автор форка: **Chakalov Vladimir** ([Ins3nsE/foliateRE](https://github.com/Ins3nsE/foliateRE)).
+> Автор форка: **Chakalov Vladimir** ([Ins3nsE/folium](https://github.com/Ins3nsE/folium)).
 
 ## Изменения в этом форке
 
@@ -39,7 +39,7 @@
 Репозиторий использует git-сабмодуль `src/foliate-js`. Клонируйте проект с флагом `--recurse-submodules`:
 
 ```bash
-git clone --recurse-submodules https://github.com/Ins3nsE/foliateRE.git
+git clone --recurse-submodules https://github.com/Ins3nsE/folium.git
 ```
 
 ### Запуск без сборки и установки

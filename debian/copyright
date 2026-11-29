@@ -1,7 +1,7 @@
 Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: folium
 Upstream-Contact: Chakalov Vladimir <vladimirchakalov@gmail.com>
-Source: https://github.com/Ins3nsE/foliateRE
+Source: https://github.com/Ins3nsE/folium
 
 Files: *
 Copyright: Chakalov Vladimir

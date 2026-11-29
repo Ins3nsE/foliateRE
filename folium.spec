@@ -4,7 +4,7 @@ Release:        1%{?dist}
 Summary:        Read e-books in style (Folium fork)
 
 License:        GPL-3.0-or-later AND MIT AND BSD-3-Clause AND Apache-2.0
-URL:            https://github.com/Ins3nsE/foliateRE
+URL:            https://github.com/Ins3nsE/folium
 Source0:        %{name}-%{version}.tar.gz
 
 BuildArch:      noarch

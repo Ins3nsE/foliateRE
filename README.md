@@ -103,15 +103,9 @@ sudo dnf install ~/rpmbuild/RPMS/noarch/folium-4.0.1-1.*.noarch.rpm
 
 ![Тёмная тема](data/screenshots/dark.png)
 
-![Поиск в Википедии](data/screenshots/lookup.png)
+![Папки в библиотеке](data/screenshots/folders.png)
 
-![Метаданные книги](data/screenshots/about.png)
-
-![Аннотации](data/screenshots/annotations.png)
-
-![Всплывающие сноски](data/screenshots/footnote.png)
-
-![Вертикальное письмо](data/screenshots/vertical.png)
+![Одностраничный режим](data/screenshots/singlepage.png)
 
 ## Лицензия
 

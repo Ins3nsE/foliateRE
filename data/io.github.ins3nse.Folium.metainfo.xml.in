@@ -32,19 +32,20 @@
     <url type="faq">https://github.com/Ins3nsE/folium/blob/gtk4/docs/faq.md</url>
     <screenshots>
         <screenshot type="default">
+            <caption>Reading view</caption>
             <image type="source">https://raw.githubusercontent.com/Ins3nsE/folium/gtk4/data/screenshots/screenshot.png</image>
         </screenshot>
         <screenshot>
+            <caption>Dark mode</caption>
             <image type="source">https://raw.githubusercontent.com/Ins3nsE/folium/gtk4/data/screenshots/dark.png</image>
         </screenshot>
         <screenshot>
-            <image type="source">https://raw.githubusercontent.com/Ins3nsE/folium/gtk4/data/screenshots/lookup.png</image>
+            <caption>Library folders</caption>
+            <image type="source">https://raw.githubusercontent.com/Ins3nsE/folium/gtk4/data/screenshots/folders.png</image>
         </screenshot>
         <screenshot>
-            <image type="source">https://raw.githubusercontent.com/Ins3nsE/folium/gtk4/data/screenshots/annotations.png</image>
-        </screenshot>
-        <screenshot>
-            <image type="source">https://raw.githubusercontent.com/Ins3nsE/folium/gtk4/data/screenshots/vertical.png</image>
+            <caption>Single-page mode</caption>
+            <image type="source">https://raw.githubusercontent.com/Ins3nsE/folium/gtk4/data/screenshots/singlepage.png</image>
         </screenshot>
     </screenshots>
     <releases>

@@ -16,7 +16,7 @@ slots:
   folium:
     interface: dbus
     bus: session
-    name: com.github.fornaxdev.Folium
+    name: io.github.ins3nse.Folium
 plugs:
   webkitgtk-6-gnome-2404:
     interface: content
@@ -34,8 +34,8 @@ apps:
       - network-status
       - unity7
       - audio-playback
-    desktop: usr/share/applications/com.github.fornaxdev.Folium.desktop
-    common-id: com.github.fornaxdev.Folium
+    desktop: usr/share/applications/io.github.ins3nse.Folium.desktop
+    common-id: io.github.ins3nse.Folium
     environment:
       SPEECHD_ADDRESS: "unix_socket:/run/user/$SNAP_UID/speech-dispatcher/speechd.sock"
       LD_LIBRARY_PATH: $SNAP/webkitgtk-platform/usr/lib:$SNAP/webkitgtk-platform/usr/lib/$CRAFT_ARCH_TRIPLET:$LD_LIBRARY_PATH
@@ -57,7 +57,7 @@ parts:
     build-snaps:
       - webkitgtk-6-gnome-2404-sdk/latest/stable
     parse-info:
-      - usr/share/metainfo/com.github.fornaxdev.Folium.metainfo.xml
+      - usr/share/metainfo/io.github.ins3nse.Folium.metainfo.xml
     organize:
       snap/foliate/current/usr: usr
   deps:

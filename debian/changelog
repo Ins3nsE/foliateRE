@@ -1,6 +1,6 @@
 folium (4.0.1) unstable; urgency=medium
 
-  * Forked from Foliate as Folium (com.github.fornaxdev.Folium)
+  * Forked from Foliate as Folium (io.github.ins3nse.Folium)
   * Fixed EPUB zoom reset on chapter change, added per-book zoom persistence,
     Ctrl+wheel zoom, Single Page toggle, headerbar TTS Stop button, and library folders
 

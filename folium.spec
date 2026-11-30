@@ -36,21 +36,21 @@ Supports EPUB, MOBI, KF8, FB2, CBZ, and more.
 
 %install
 %meson_install
-%find_lang com.github.fornaxdev.Folium
+%find_lang io.github.ins3nse.Folium
 
 %check
 %meson_test
 
-%files -f com.github.fornaxdev.Folium.lang
+%files -f io.github.ins3nse.Folium.lang
 %license COPYING
 %doc README.md
 %{_bindir}/folium
-%{_datadir}/com.github.fornaxdev.Folium/
-%{_datadir}/applications/com.github.fornaxdev.Folium.desktop
-%{_datadir}/metainfo/com.github.fornaxdev.Folium.metainfo.xml
-%{_datadir}/glib-2.0/schemas/com.github.fornaxdev.Folium.gschema.xml
-%{_datadir}/icons/hicolor/scalable/apps/com.github.fornaxdev.Folium.svg
-%{_datadir}/icons/hicolor/symbolic/apps/com.github.fornaxdev.Folium-symbolic.svg
+%{_datadir}/io.github.ins3nse.Folium/
+%{_datadir}/applications/io.github.ins3nse.Folium.desktop
+%{_datadir}/metainfo/io.github.ins3nse.Folium.metainfo.xml
+%{_datadir}/glib-2.0/schemas/io.github.ins3nse.Folium.gschema.xml
+%{_datadir}/icons/hicolor/scalable/apps/io.github.ins3nse.Folium.svg
+%{_datadir}/icons/hicolor/symbolic/apps/io.github.ins3nse.Folium-symbolic.svg
 
 %changelog
 * Wed Nov 25 2026 Chakalov Vladimir <vladimirchakalov@gmail.com> - 4.0.1-1

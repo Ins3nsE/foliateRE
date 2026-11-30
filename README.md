@@ -1,4 +1,4 @@
-<img src="data/com.github.fornaxdev.Folium.svg" align="left" style="margin-right:8px"> 
+<img src="data/io.github.ins3nse.Folium.svg" align="left" style="margin-right:8px"> 
 <br><br>
 
 # Folium

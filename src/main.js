@@ -13,7 +13,7 @@ import { setConsoleLogDomain } from 'console'
 
 // mimics (loosely) the `pkg` object set up by GJS if you run `package.init()`
 globalThis.pkg = {
-    name: 'com.github.fornaxdev.Folium',
+    name: 'io.github.ins3nse.Folium',
     version: '4.0.1',
     MESON,
 }

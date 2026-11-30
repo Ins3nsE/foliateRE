@@ -1,4 +1,4 @@
-project('com.github.fornaxdev.Folium',
+project('io.github.ins3nse.Folium',
     version: '4.0.1',
     meson_version: '>= 0.59.0',
 )
